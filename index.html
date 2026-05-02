@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ohm's Law Interactive</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#eef2f7;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.main{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.equation{
+  text-align:center;
+  font-size:42px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.result{
+  background:#e5e9f2;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  font-size:24px;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.slider-group{
+  margin:15px 0;
+}
+
+label{
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:bold;
+}
+
+input[type=range]{
+  width:100%;
+}
+
+.note{
+  margin-top:15px;
+  background:#dff0e7;
+  padding:12px;
+  border-radius:10px;
+}
+
+svg{
+  width:100%;
+  height:350px;
+}
+
+.wire{stroke:#111;stroke-width:5;fill:none}
+.component{stroke:#111;stroke-width:4;fill:white}
+.text{font-size:18px;font-weight:bold;fill:#111}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="main">
+
+<!-- CIRCUIT -->
+<div class="card">
+<svg viewBox="0 0 600 350">
+
+<line x1="120" y1="80" x2="480" y2="80" class="wire"/>
+<line x1="480" y1="80" x2="480" y2="260" class="wire"/>
+<line x1="480" y1="260" x2="120" y2="260" class="wire"/>
+<line x1="120" y1="260" x2="120" y2="200" class="wire"/>
+<line x1="120" y1="140" x2="120" y2="80" class="wire"/>
+
+<!-- battery -->
+<line x1="90" y1="150" x2="150" y2="150" stroke="#111" stroke-width="5"/>
+<line x1="100" y1="180" x2="140" y2="180" stroke="#111" stroke-width="5"/>
+
+<!-- voltage -->
+<text x="30" y="230" class="text">Voltage</text>
+<text id="vText" x="30" y="255" class="text">10 V</text>
+
+<!-- resistor -->
+<rect x="250" y="60" width="100" height="40" rx="8" class="component"/>
+<text x="255" y="85" class="text">Resistor</text>
+<text id="rText" x="275" y="115" class="text">5 Ω</text>
+
+<!-- ammeter -->
+<circle cx="480" cy="170" r="35" class="component"/>
+<text x="470" y="178" class="text">A</text>
+
+<!-- current -->
+<text id="iText" x="520" y="175" class="text">2.00 A</text>
+
+</svg>
+</div>
+
+<!-- CONTROLS -->
+<div class="card">
+
+<div class="equation">I = V / R</div>
+
+<div class="slider-group">
+<label>Voltage (V) <span id="vVal">10 V</span></label>
+<input type="range" id="voltage" min="1" max="50" value="10">
+</div>
+
+<div class="slider-group">
+<label>Resistance (R) <span id="rVal">5 Ω</span></label>
+<input type="range" id="resistance" min="1" max="50" value="5">
+</div>
+
+<div class="result" id="result">Current = 2.00 A</div>
+
+<div class="note">
+<strong>Teaching point:</strong><br>
+If voltage increases, current increases.<br>
+If resistance increases, current decreases.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+const voltage=document.getElementById("voltage");
+const resistance=document.getElementById("resistance");
+
+function update(){
+let V=Number(voltage.value);
+let R=Number(resistance.value);
+let I=(V/R).toFixed(2);
+
+document.getElementById("vText").textContent=V+" V";
+document.getElementById("rText").textContent=R+" Ω";
+document.getElementById("iText").textContent=I+" A";
+
+document.getElementById("vVal").textContent=V+" V";
+document.getElementById("rVal").textContent=R+" Ω";
+document.getElementById("result").textContent="Current = "+I+" A";
+}
+
+voltage.addEventListener("input",update);
+resistance.addEventListener("input",update);
+
+update();
+</script>
+
+</body>
+</html>
